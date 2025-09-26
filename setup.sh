@@ -21,7 +21,7 @@ check_dependencies() {
         exit 1
     fi
     
-    if ! command -v claude-code &> /dev/null; then
+    if ! command -v claude &> /dev/null; then
         echo "❌ Claude Code CLI is required but not installed."
         echo "   Please install from: https://docs.claude.com/en/docs/claude-code"
         exit 1
@@ -33,34 +33,40 @@ check_dependencies() {
 # Install MCP server dependencies
 install_mcp_dependencies() {
     echo "📦 Installing MCP server dependencies..."
-    
+
     # Project Management MCP
-    if [ -d "mcp-servers/project-management" ]; then
+    if [ -d "mcp-servers/project-management" ] && [ -f "mcp-servers/project-management/package.json" ]; then
         echo "  Installing project-management dependencies..."
         cd mcp-servers/project-management
         npm install
         npm run build
         cd ../..
+    else
+        echo "  ⚠️  Skipping project-management (no package.json found)"
     fi
-    
-    # Deployment Tools MCP  
-    if [ -d "mcp-servers/deployment-tools" ]; then
+
+    # Deployment Tools MCP
+    if [ -d "mcp-servers/deployment-tools" ] && [ -f "mcp-servers/deployment-tools/package.json" ]; then
         echo "  Installing deployment-tools dependencies..."
         cd mcp-servers/deployment-tools
         npm install
         npm run build
         cd ../..
+    else
+        echo "  ⚠️  Skipping deployment-tools (no package.json found)"
     fi
-    
+
     # Code Analysis MCP
-    if [ -d "mcp-servers/code-analysis" ]; then
+    if [ -d "mcp-servers/code-analysis" ] && [ -f "mcp-servers/code-analysis/package.json" ]; then
         echo "  Installing code-analysis dependencies..."
         cd mcp-servers/code-analysis
         npm install
         npm run build
         cd ../..
+    else
+        echo "  ⚠️  Skipping code-analysis (no package.json found)"
     fi
-    
+
     echo "✅ MCP server dependencies installed"
 }
 
@@ -145,35 +151,41 @@ validate_config() {
 # Start MCP servers
 start_mcp_servers() {
     echo "🔄 Starting MCP servers..."
-    
+
     # Create logs directory
     mkdir -p logs
-    
+
     # Start each MCP server in background
-    if [ -f "mcp-servers/project-management/dist/index.js" ]; then
+    if [ -f "mcp-servers/project-management/dist/index.js" ] && [ -f "mcp-servers/project-management/package.json" ]; then
         echo "  Starting project-management MCP server..."
         cd mcp-servers/project-management
         npm start > ../../logs/project-management.log 2>&1 &
         echo $! > ../../logs/project-management.pid
         cd ../..
+    else
+        echo "  ⚠️  Skipping project-management (server not built or no package.json found)"
     fi
-    
-    if [ -f "mcp-servers/deployment-tools/dist/index.js" ]; then
+
+    if [ -f "mcp-servers/deployment-tools/dist/index.js" ] && [ -f "mcp-servers/deployment-tools/package.json" ]; then
         echo "  Starting deployment-tools MCP server..."
-        cd mcp-servers/deployment-tools  
+        cd mcp-servers/deployment-tools
         npm start > ../../logs/deployment-tools.log 2>&1 &
         echo $! > ../../logs/deployment-tools.pid
         cd ../..
+    else
+        echo "  ⚠️  Skipping deployment-tools (server not built or no package.json found)"
     fi
-    
-    if [ -f "mcp-servers/code-analysis/dist/index.js" ]; then
+
+    if [ -f "mcp-servers/code-analysis/dist/index.js" ] && [ -f "mcp-servers/code-analysis/package.json" ]; then
         echo "  Starting code-analysis MCP server..."
         cd mcp-servers/code-analysis
         npm start > ../../logs/code-analysis.log 2>&1 &
         echo $! > ../../logs/code-analysis.pid
         cd ../..
+    else
+        echo "  ⚠️  Skipping code-analysis (server not built or no package.json found)"
     fi
-    
+
     sleep 3
     echo "✅ MCP servers started (check logs/ directory for output)"
 }
