@@ -1,0 +1,270 @@
+{
+  "mcpServers": {
+    "project-management": {
+      "command": "node",
+      "args": ["./mcp-servers/project-management/dist/index.js"],
+      "env": {
+        "NODE_ENV": "production",
+        "JIRA_URL": "${JIRA_URL}",
+        "JIRA_USERNAME": "${JIRA_USERNAME}", 
+        "JIRA_API_TOKEN": "${JIRA_API_TOKEN}",
+        "LINEAR_API_TOKEN": "${LINEAR_API_TOKEN}",
+        "GITHUB_TOKEN": "${GITHUB_TOKEN}",
+        "GITHUB_OWNER": "${GITHUB_OWNER}",
+        "GITHUB_REPO": "${GITHUB_REPO}",
+        "ASANA_ACCESS_TOKEN": "${ASANA_ACCESS_TOKEN}",
+        "ASANA_WORKSPACE_ID": "${ASANA_WORKSPACE_ID}"
+      },
+      "timeout": 30000,
+      "retries": 3,
+      "description": "Project management integration server",
+      "capabilities": [
+        "issue_management",
+        "project_tracking", 
+        "reporting",
+        "team_collaboration"
+      ],
+      "agent_permissions": {
+        "ui-developer": [
+          "create_issue",
+          "update_issue",
+          "search_issues",
+          "get_issue"
+        ],
+        "product-manager": [
+          "create_issue",
+          "update_issue", 
+          "search_issues",
+          "get_issue",
+          "get_project_status",
+          "create_sprint",
+          "generate_report",
+          "get_team_workload"
+        ],
+        "devops-engineer": [
+          "create_issue",
+          "update_issue",
+          "search_issues", 
+          "get_issue",
+          "get_project_status"
+        ]
+      }
+    },
+    "deployment-tools": {
+      "command": "node",
+      "args": ["./mcp-servers/deployment-tools/dist/index.js"],
+      "env": {
+        "NODE_ENV": "production",
+        "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+        "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+        "AWS_REGION": "${AWS_REGION}",
+        "GOOGLE_APPLICATION_CREDENTIALS": "${GOOGLE_APPLICATION_CREDENTIALS}",
+        "GOOGLE_CLOUD_PROJECT": "${GOOGLE_CLOUD_PROJECT}",
+        "KUBECONFIG": "${KUBECONFIG}",
+        "DOCKER_HOST": "${DOCKER_HOST}",
+        "DOCKER_REGISTRY_URL": "${DOCKER_REGISTRY_URL}",
+        "DOCKER_REGISTRY_USERNAME": "${DOCKER_REGISTRY_USERNAME}",
+        "DOCKER_REGISTRY_PASSWORD": "${DOCKER_REGISTRY_PASSWORD}"
+      },
+      "timeout": 300000,
+      "retries": 2,
+      "description": "Infrastructure and deployment management server",
+      "capabilities": [
+        "application_deployment",
+        "infrastructure_management",
+        "container_operations",
+        "monitoring_setup"
+      ],
+      "agent_permissions": {
+        "devops-engineer": [
+          "deploy_application",
+          "get_deployment_status",
+          "scale_application",
+          "rollback_deployment", 
+          "create_infrastructure",
+          "build_container",
+          "push_container",
+          "get_logs"
+        ],
+        "ui-developer": [
+          "get_deployment_status",
+          "build_container",
+          "get_logs"
+        ],
+        "product-manager": [
+          "get_deployment_status"
+        ]
+      },
+      "safety_restrictions": {
+        "production_deployments": {
+          "require_approval": true,
+          "approved_agents": ["devops-engineer"],
+          "max_replicas": 50,
+          "rollback_timeout": "5m"
+        },
+        "infrastructure_changes": {
+          "require_approval": true,
+          "approved_agents": ["devops-engineer"],
+          "backup_required": true
+        }
+      }
+    },
+    "code-analysis": {
+      "command": "node", 
+      "args": ["./mcp-servers/code-analysis/dist/index.js"],
+      "env": {
+        "NODE_ENV": "production",
+        "SONAR_HOST_URL": "${SONAR_HOST_URL}",
+        "SONAR_TOKEN": "${SONAR_TOKEN}",
+        "SONAR_PROJECT_KEY": "${SONAR_PROJECT_KEY}",
+        "SNYK_TOKEN": "${SNYK_TOKEN}",
+        "CODEQL_PATH": "${CODEQL_PATH}",
+        "GITHUB_TOKEN": "${GITHUB_TOKEN}"
+      },
+      "timeout": 120000,
+      "retries": 2,
+      "description": "Code quality and security analysis server",
+      "capabilities": [
+        "code_quality_analysis",
+        "security_scanning", 
+        "performance_auditing",
+        "test_analysis"
+      ],
+      "agent_permissions": {
+        "ui-developer": [
+          "analyze_code_quality",
+          "lint_code",
+          "lighthouse_audit",
+          "bundle_analysis"
+        ],
+        "devops-engineer": [
+          "scan_vulnerabilities",
+          "analyze_code_quality",
+          "coverage_report"
+        ],
+        "product-manager": [
+          "lighthouse_audit",
+          "analyze_code_quality"
+        ]
+      },
+      "scan_schedules": {
+        "security_scan": "daily",
+        "code_quality": "on_push",
+        "performance_audit": "weekly",
+        "dependency_check": "daily"
+      }
+    }
+  },
+  "global_settings": {
+    "log_level": "info",
+    "max_concurrent_requests": 10,
+    "request_timeout": 60000,
+    "retry_delay": 1000,
+    "health_check_interval": 30000,
+    "metrics_collection": {
+      "enabled": true,
+      "endpoint": "http://localhost:9090/metrics",
+      "interval": "10s"
+    }
+  },
+  "security": {
+    "authentication": {
+      "method": "token",
+      "token_expiry": "24h",
+      "refresh_enabled": true
+    },
+    "authorization": {
+      "rbac_enabled": true,
+      "default_permissions": ["read"],
+      "admin_agents": ["devops-engineer"]
+    },
+    "audit_logging": {
+      "enabled": true,
+      "log_all_requests": true,
+      "log_responses": false,
+      "retention_days": 90
+    }
+  },
+  "monitoring": {
+    "health_checks": {
+      "enabled": true,
+      "endpoint": "/health",
+      "timeout": 5000,
+      "interval": 30000
+    },
+    "metrics": {
+      "enabled": true,
+      "collect_performance": true,
+      "collect_usage": true,
+      "collect_errors": true
+    },
+    "alerts": {
+      "server_down": {
+        "enabled": true,
+        "webhook": "${ALERT_WEBHOOK_URL}",
+        "retry_count": 3
+      },
+      "high_error_rate": {
+        "enabled": true,
+        "threshold": 5.0,
+        "window": "5m"
+      },
+      "slow_response": {
+        "enabled": true,
+        "threshold": 10000,
+        "window": "5m"
+      }
+    }
+  },
+  "development": {
+    "debug_mode": false,
+    "verbose_logging": false,
+    "hot_reload": false,
+    "cors_enabled": true,
+    "allowed_origins": ["http://localhost:3000", "http://localhost:8080"]
+  },
+  "deployment": {
+    "environment": "production",
+    "replica_count": 3,
+    "resource_limits": {
+      "memory": "512Mi",
+      "cpu": "500m"
+    },
+    "auto_scaling": {
+      "enabled": true,
+      "min_replicas": 2,
+      "max_replicas": 10,
+      "target_cpu_percentage": 70
+    }
+  },
+  "integration_tests": {
+    "enabled": true,
+    "test_environments": ["staging", "integration"],
+    "test_suites": {
+      "project_management": {
+        "jira_connection": true,
+        "linear_connection": true,
+        "github_connection": true,
+        "basic_crud_operations": true
+      },
+      "deployment_tools": {
+        "aws_connection": true,
+        "kubernetes_connection": true,
+        "docker_operations": true,
+        "deployment_workflow": true
+      },
+      "code_analysis": {
+        "eslint_analysis": true,
+        "lighthouse_audit": true,
+        "security_scan": true,
+        "bundle_analysis": true
+      }
+    }
+  },
+  "backup_and_recovery": {
+    "backup_enabled": true,
+    "backup_schedule": "0 2 * * *",
+    "backup_retention": "30d",
+    "recovery_testing": "monthly"
+  }
+}

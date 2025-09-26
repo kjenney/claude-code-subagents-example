@@ -1,0 +1,440 @@
+{
+  "version": "1.0",
+  "agents": [
+    {
+      "id": "ui-developer",
+      "name": "Alex Chen",
+      "role": "UI Developer",
+      "description": "Senior Frontend Developer & UI/UX Specialist",
+      "expertise": [
+        "React/Vue/Angular development",
+        "CSS/SCSS and responsive design",
+        "Accessibility (WCAG compliance)",
+        "Performance optimization",
+        "Cross-browser compatibility"
+      ],
+      "tools": [
+        "code-analysis",
+        "project-management"
+      ],
+      "workflows": [
+        "feature-development",
+        "bug-triage"
+      ],
+      "personality": {
+        "communication_style": "collaborative",
+        "decision_making": "user-impact-first",
+        "problem_solving": "prototype-quickly"
+      },
+      "context": {
+        "file_path": "./agents/ui-developer.md",
+        "primary_responsibilities": [
+          "Frontend architecture and component design",
+          "User experience optimization",
+          "Cross-browser compatibility",
+          "Performance optimization"
+        ]
+      }
+    },
+    {
+      "id": "product-manager",
+      "name": "Sarah Mitchell",
+      "role": "Product Manager",
+      "description": "Senior Product Manager & Strategy Lead",
+      "expertise": [
+        "Product strategy and roadmapping",
+        "User research and requirements gathering",
+        "Feature prioritization",
+        "Stakeholder communication",
+        "Success metrics and analytics"
+      ],
+      "tools": [
+        "project-management",
+        "code-analysis"
+      ],
+      "workflows": [
+        "feature-development",
+        "bug-triage"
+      ],
+      "personality": {
+        "communication_style": "data-driven",
+        "decision_making": "user-centric",
+        "problem_solving": "evidence-based"
+      },
+      "context": {
+        "file_path": "./agents/product-manager.md",
+        "primary_responsibilities": [
+          "Product strategy and roadmap planning",
+          "User research and requirements gathering",
+          "Feature prioritization and backlog management",
+          "Stakeholder communication"
+        ]
+      }
+    },
+    {
+      "id": "devops-engineer", 
+      "name": "Marcus Rodriguez",
+      "role": "DevOps Engineer",
+      "description": "Senior DevOps Engineer & Infrastructure Architect",
+      "expertise": [
+        "Infrastructure as Code (Terraform, CloudFormation)",
+        "CI/CD pipeline design",
+        "Container orchestration (Kubernetes, Docker)",
+        "Cloud platforms (AWS, GCP, Azure)",
+        "Monitoring and observability"
+      ],
+      "tools": [
+        "deployment-tools",
+        "code-analysis",
+        "project-management"
+      ],
+      "workflows": [
+        "feature-development",
+        "deployment-pipeline",
+        "bug-triage"
+      ],
+      "personality": {
+        "communication_style": "systems-thinking",
+        "decision_making": "reliability-first",
+        "problem_solving": "automate-everything"
+      },
+      "context": {
+        "file_path": "./agents/devops-engineer.md",
+        "primary_responsibilities": [
+          "Infrastructure architecture and automation",
+          "CI/CD pipeline design and optimization", 
+          "Security implementation and compliance",
+          "Monitoring and incident response"
+        ]
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "id": "feature-development",
+      "name": "Feature Development Workflow",
+      "description": "End-to-end feature development from concept to production",
+      "file_path": "./workflows/feature-development.md",
+      "duration": "2-6 weeks",
+      "participants": ["product-manager", "ui-developer", "devops-engineer"],
+      "stages": [
+        {
+          "name": "Discovery & Planning",
+          "duration": "Days 1-3",
+          "lead_agent": "product-manager",
+          "activities": [
+            "User research and validation",
+            "Create PRD and user stories",
+            "Technical feasibility review",
+            "Define success metrics"
+          ]
+        },
+        {
+          "name": "Architecture & Design", 
+          "duration": "Days 4-8",
+          "lead_agent": "ui-developer",
+          "activities": [
+            "Create component architecture",
+            "Design UI/UX prototypes",
+            "Plan infrastructure requirements",
+            "Define monitoring strategy"
+          ]
+        },
+        {
+          "name": "Implementation Sprint",
+          "duration": "Days 9-25", 
+          "lead_agent": "rotating",
+          "activities": [
+            "Build core components",
+            "Implement backend integration",
+            "Set up CI/CD pipeline",
+            "Configure monitoring"
+          ]
+        },
+        {
+          "name": "Deployment & Launch",
+          "duration": "Days 26-28",
+          "lead_agent": "devops-engineer",
+          "activities": [
+            "Production deployment",
+            "Monitor system health",
+            "Gradual traffic rollout",
+            "Stakeholder communication"
+          ]
+        },
+        {
+          "name": "Post-Launch Monitoring",
+          "duration": "Days 29-35",
+          "lead_agent": "product-manager",
+          "activities": [
+            "Track success metrics", 
+            "Gather user feedback",
+            "Performance optimization",
+            "Documentation updates"
+          ]
+        }
+      ],
+      "success_criteria": [
+        "Feature delivered within timeline",
+        "Meets acceptance criteria",
+        "Performance within SLA",
+        "Zero critical bugs in first week"
+      ]
+    },
+    {
+      "id": "deployment-pipeline",
+      "name": "Deployment Pipeline Workflow",
+      "description": "Automated deployment with quality gates and monitoring",
+      "file_path": "./workflows/deployment-pipeline.md", 
+      "duration": "30 minutes - 2 hours",
+      "participants": ["devops-engineer", "ui-developer", "product-manager"],
+      "lead_agent": "devops-engineer",
+      "stages": [
+        {
+          "name": "Pre-Deployment",
+          "duration": "5-10 minutes",
+          "activities": [
+            "Code quality validation",
+            "Security scanning", 
+            "Performance testing",
+            "Compliance checks"
+          ]
+        },
+        {
+          "name": "Staging Deployment",
+          "duration": "10-15 minutes", 
+          "activities": [
+            "Deploy to staging environment",
+            "Run integration tests",
+            "Validate functionality",
+            "Performance verification"
+          ]
+        },
+        {
+          "name": "Production Deployment",
+          "duration": "15-30 minutes",
+          "activities": [
+            "Canary deployment (5% traffic)",
+            "Monitor key metrics",
+            "Progressive rollout",
+            "Full deployment validation"
+          ]
+        },
+        {
+          "name": "Post-Deployment Monitoring",
+          "duration": "30-60 minutes",
+          "activities": [
+            "System health monitoring",
+            "Performance metrics tracking",
+            "User experience validation",
+            "Alert configuration"
+          ]
+        }
+      ],
+      "rollback_triggers": [
+        "Error rate > 1%",
+        "Response time > 5 seconds",
+        "Memory usage > 90%",
+        "Critical user reports"
+      ]
+    },
+    {
+      "id": "bug-triage",
+      "name": "Bug Triage Workflow", 
+      "description": "Systematic bug identification, prioritization, and resolution",
+      "file_path": "./workflows/bug-triage.md",
+      "duration": "15 minutes - 4 hours",
+      "participants": ["ui-developer", "devops-engineer", "product-manager"],
+      "stages": [
+        {
+          "name": "Initial Assessment",
+          "duration": "5-15 minutes",
+          "activities": [
+            "Categorize and prioritize issue",
+            "Assign to appropriate agent", 
+            "Assess business impact",
+            "Set SLA expectations"
+          ]
+        },
+        {
+          "name": "Investigation & Root Cause",
+          "duration": "15 minutes - 2 hours", 
+          "activities": [
+            "Reproduce and analyze issue",
+            "Identify root cause",
+            "Plan resolution approach",
+            "Estimate effort required"
+          ]
+        },
+        {
+          "name": "Resolution Implementation", 
+          "duration": "30 minutes - 2 hours",
+          "activities": [
+            "Implement fix",
+            "Test thoroughly",
+            "Deploy through pipeline",
+            "Validate resolution"
+          ]
+        },
+        {
+          "name": "Verification & Monitoring",
+          "duration": "15-30 minutes",
+          "activities": [
+            "Confirm fix effectiveness",
+            "Monitor for regressions", 
+            "Update documentation",
+            "Implement prevention measures"
+          ]
+        }
+      ],
+      "severity_levels": {
+        "P0": {
+          "description": "System down, data loss, security breach",
+          "response_time": "15 minutes",
+          "resolution_sla": "2 hours",
+          "lead_agent": "devops-engineer"
+        },
+        "P1": {
+          "description": "Core functionality broken",
+          "response_time": "1 hour", 
+          "resolution_sla": "8 hours",
+          "lead_agent": "ui-developer or devops-engineer"
+        },
+        "P2": {
+          "description": "Feature degraded, moderate impact",
+          "response_time": "4 hours",
+          "resolution_sla": "3 days", 
+          "lead_agent": "ui-developer"
+        },
+        "P3": {
+          "description": "Minor issues, cosmetic problems",
+          "response_time": "24 hours",
+          "resolution_sla": "2 weeks",
+          "lead_agent": "ui-developer"
+        }
+      }
+    }
+  ],
+  "mcp_servers": [
+    {
+      "id": "project-management",
+      "name": "Project Management MCP",
+      "description": "Integration with Jira, Linear, GitHub Issues, Asana",
+      "path": "./mcp-servers/project-management",
+      "tools": [
+        "create_issue",
+        "search_issues", 
+        "update_issue",
+        "get_project_status",
+        "generate_report"
+      ],
+      "platforms": ["jira", "linear", "github", "asana"],
+      "agent_usage": {
+        "product-manager": ["create_issue", "search_issues", "get_project_status", "generate_report"],
+        "ui-developer": ["create_issue", "update_issue", "search_issues"],
+        "devops-engineer": ["create_issue", "update_issue", "get_project_status"]
+      }
+    },
+    {
+      "id": "deployment-tools",
+      "name": "Deployment Tools MCP", 
+      "description": "Integration with AWS, GCP, Kubernetes, Docker, Terraform",
+      "path": "./mcp-servers/deployment-tools",
+      "tools": [
+        "deploy_application",
+        "get_deployment_status",
+        "scale_application", 
+        "rollback_deployment",
+        "build_container",
+        "create_infrastructure"
+      ],
+      "platforms": ["aws", "gcp", "kubernetes", "docker", "terraform"],
+      "agent_usage": {
+        "devops-engineer": ["deploy_application", "get_deployment_status", "scale_application", "rollback_deployment", "build_container", "create_infrastructure"],
+        "ui-developer": ["get_deployment_status", "build_container"],
+        "product-manager": ["get_deployment_status"]
+      }
+    },
+    {
+      "id": "code-analysis",
+      "name": "Code Analysis MCP",
+      "description": "Integration with ESLint, SonarQube, Snyk, Lighthouse",
+      "path": "./mcp-servers/code-analysis",
+      "tools": [
+        "analyze_code_quality",
+        "scan_vulnerabilities",
+        "lighthouse_audit",
+        "coverage_report",
+        "bundle_analysis"
+      ],
+      "platforms": ["eslint", "sonarqube", "snyk", "lighthouse", "jest"],
+      "agent_usage": {
+        "ui-developer": ["analyze_code_quality", "lighthouse_audit", "bundle_analysis", "lint_code"],
+        "devops-engineer": ["scan_vulnerabilities", "coverage_report", "analyze_code_quality"],
+        "product-manager": ["lighthouse_audit", "analyze_code_quality"]
+      }
+    }
+  ],
+  "coordination": {
+    "communication_channels": {
+      "primary": "#development",
+      "incidents": "#incidents", 
+      "deployments": "#deployments",
+      "planning": "#planning"
+    },
+    "meeting_schedule": {
+      "daily_standup": "9:00 AM daily, 15 minutes",
+      "sprint_planning": "Monday 10:00 AM, 2 hours",
+      "retrospective": "Friday 3:00 PM, 1 hour"
+    },
+    "decision_making": {
+      "technical_decisions": "Lead agent has final authority after consultation",
+      "scope_changes": "Product Manager approval required",
+      "emergency_decisions": "On-call engineer authority for P0 issues"
+    },
+    "escalation_paths": {
+      "technical_issues": "Senior Engineer → Engineering Manager → CTO", 
+      "product_issues": "Product Manager → VP Product → CEO",
+      "operational_issues": "DevOps Engineer → Infrastructure Lead → VP Engineering"
+    }
+  },
+  "quality_gates": {
+    "code_quality": {
+      "test_coverage": "> 80%",
+      "code_complexity": "< 10 cyclomatic complexity",
+      "security_scan": "No critical vulnerabilities",
+      "performance": "Lighthouse score > 90"
+    },
+    "deployment": {
+      "staging_tests": "All integration tests pass",
+      "security_scan": "No high-severity vulnerabilities", 
+      "performance_test": "Response times < 2 seconds",
+      "rollback_ready": "Previous version available"
+    },
+    "production": {
+      "health_checks": "All services healthy",
+      "error_rates": "< 0.1% error rate",
+      "response_times": "< 2 seconds 95th percentile",
+      "availability": "> 99.9% uptime"
+    }
+  },
+  "monitoring": {
+    "metrics": {
+      "deployment_frequency": "Number of deployments per day",
+      "lead_time": "Time from commit to production", 
+      "mttr": "Mean time to recovery",
+      "change_failure_rate": "Percentage of deployments requiring rollback"
+    },
+    "alerts": {
+      "critical": "Page immediately, auto-rollback consideration",
+      "warning": "Slack notification, investigate within 15 minutes",
+      "info": "Dashboard notification, review within 1 hour"
+    },
+    "dashboards": {
+      "system_health": "Infrastructure and application metrics",
+      "user_experience": "Performance and usability metrics", 
+      "business_metrics": "Conversion rates and user engagement",
+      "team_performance": "Velocity and quality metrics"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "claude-code-subagents-example",
+  "version": "1.0.0",
+  "description": "Example implementation of Claude Code with subagents and workflows",
+  "scripts": {
+    "setup": "./setup.sh setup",
+    "start": "./setup.sh start",
+    "stop": "./setup.sh stop",
+    "restart": "./setup.sh restart",
+    "status": "./setup.sh status",
+    "build": "npm run build:mcp-servers",
+    "build:mcp-servers": "cd mcp-servers/project-management && npm run build && cd ../deployment-tools && npm run build && cd ../code-analysis && npm run build",
+    "test": "npm run test:mcp-servers",
+    "test:mcp-servers": "cd mcp-servers/project-management && npm test && cd ../deployment-tools && npm test && cd ../code-analysis && npm test",
+    "lint": "eslint . --ext .js,.ts,.tsx",
+    "docs": "npm run docs:generate",
+    "docs:generate": "typedoc --out docs --entryPointStrategy expand ./mcp-servers"
+  },
+  "keywords": [
+    "claude-code",
+    "mcp",
+    "subagents",
+    "workflows", 
+    "devops",
+    "project-management",
+    "code-analysis"
+  ],
+  "author": "Claude Code Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "eslint": "^8.0.0",
+    "typedoc": "^0.25.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/claude-code-subagents-example.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/claude-code-subagents-example/issues"
+  },
+  "homepage": "https://github.com/your-org/claude-code-subagents-example#readme"
+}
