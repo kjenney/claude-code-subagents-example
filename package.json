@@ -20,7 +20,7 @@
     "claude-code",
     "mcp",
     "subagents",
-    "workflows", 
+    "workflows",
     "devops",
     "project-management",
     "code-analysis"
@@ -32,6 +32,9 @@
     "eslint": "^8.0.0",
     "typedoc": "^0.25.0",
     "typescript": "^5.0.0"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.2"
   },
   "engines": {
     "node": ">=18.0.0",
